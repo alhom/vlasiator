@@ -1239,7 +1239,7 @@ void setAccelerationTimeGhosts( SpatialCell* spatial_cell, const uint popID){
                spatial_cell->set_ghost_population(spatial_cell->get_population(popID,spatial_cell->get_tc()),popID,i);
 
             }
-            else if (spatial_cell->get_timeclass_turn_v(i) || (P::tstep == 0 && P::fractionalTimestep == 0)) {
+            else if (spatial_cell->get_timeclass_turn_v(i) ) {//|| (P::tstep == 0 && P::fractionalTimestep == 0)) {
                
                // if it is slower-tc's turn, we are synced at after-trans state
                // -> Copy state, but needs to acc by half-tc-0-dt ("always init")
@@ -1356,7 +1356,7 @@ void setAccelerationPayloads(vector<AccelerationPayload>& outvec, SpatialCell* s
 
                outvec.push_back(AccelerationPayload(i, spatial_cell,  dt/pow(2,tc_d)));
             }
-            else if (spatial_cell->get_timeclass_turn_v(i) || (P::tstep == 0 && P::fractionalTimestep == 0)) {
+            else if (spatial_cell->get_timeclass_turn_v(i) ) {//|| (P::tstep == 0 && P::fractionalTimestep == 0)) {
                
                // if it is slower-tc's turn, we are synced at after-trans state
                // -> Copy state, but needs to acc by half-tc-0-dt ("always init")
