@@ -1004,7 +1004,7 @@ int simulate(int argn,char* args[]) {
    SpatialCell* tc0cell = nullptr;
    SpatialCell* tc1cell = nullptr;
 
-   if (P::currentMaxTimeclass != 0) {
+   if (P::currentMaxTimeclass != 0 && false) {
       for (auto c: getLocalCells()) {
          SpatialCell* SC = mpiGrid[c];
          if (SC->parameters[CellParams::TIMECLASS] == 0) {
@@ -1106,7 +1106,7 @@ int simulate(int argn,char* args[]) {
 
       timeclassDebugAssertions(mpiGrid);
 
-      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0) {
+      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0 && false) {
          std::cerr << "\n########################################## start of main loop #############################################\n";
          std::cerr << "tstep: " << P::tstep << " t: " << P::t << " fs dt: " << P::dt << " fractionalTimestep: " << P::fractionalTimestep << std::endl;
          std::cerr << "tc0cell t_v: " << tc0cell->parameters[CellParams::T_V] << " tc0cell t_r: " << tc0cell->parameters[CellParams::T_R] << std::endl;
@@ -1567,7 +1567,7 @@ int simulate(int argn,char* args[]) {
       }
       spatialSpaceTimer.stop(computedCells, "Cells");
 
-      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0) {
+      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0 && false) {
          std::cerr << "\npost-translation\n";
          std::cerr << "tc0cell t_v: " << tc0cell->parameters[CellParams::T_V] << " tc0cell t_r: " << tc0cell->parameters[CellParams::T_R] << std::endl;
          std::cerr << "tc1cell t_v: " << tc1cell->parameters[CellParams::T_V] << " tc1cell t_r: " << tc1cell->parameters[CellParams::T_R] << std::endl;
@@ -1594,7 +1594,7 @@ int simulate(int argn,char* args[]) {
       phiprof::Timer momentsTimer {"Compute interp moments"};
       //std::cout << "for dt2 in main loop at t="<<P::t<<"\n";
 
-      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0) {
+      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0 && false) {
          std::cerr << "\npre-moments\n";
          std::cerr << "normal target time: " << P::t << "\ndt2 target time: " << P::t + 0.5*P::dt << std::endl;
          std::cerr << "newest true moment timestamp for tc0 cell: " << tc0cell->timestamps[P::tcInterpolationPoints-1] << "\nfor tc1 cell: " << tc1cell->timestamps[P::tcInterpolationPoints-1] << std::endl;
@@ -1678,7 +1678,7 @@ int simulate(int argn,char* args[]) {
          addTimedBarrier("barrier-after-field-solver");
       }
 
-      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0) {
+      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0 && false) {
          std::cerr << "\npost-field-solve\n";
          std::cerr << "tc0cell t_v: " << tc0cell->parameters[CellParams::T_V] << " tc0cell t_r: " << tc0cell->parameters[CellParams::T_R] << std::endl;
          std::cerr << "tc1cell t_v: " << tc1cell->parameters[CellParams::T_V] << " tc1cell t_r: " << tc1cell->parameters[CellParams::T_R] << std::endl;
@@ -1746,7 +1746,7 @@ int simulate(int argn,char* args[]) {
       vspaceTimer.stop(computedCells, "Cells");
       addTimedBarrier("barrier-after-acceleration");
 
-      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0) {
+      if (myRank == MASTER_RANK && P::currentMaxTimeclass != 0 && false) {
          std::cerr << "\npost-acceleration\n";
          std::cerr << "tc0cell t_v: " << tc0cell->parameters[CellParams::T_V] << " tc0cell t_r: " << tc0cell->parameters[CellParams::T_R] << std::endl;
          std::cerr << "tc1cell t_v: " << tc1cell->parameters[CellParams::T_V] << " tc1cell t_r: " << tc1cell->parameters[CellParams::T_R] << std::endl;
