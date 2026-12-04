@@ -1264,7 +1264,12 @@ void setAccelerationPayloads(vector<AccelerationPayload>& outvec, SpatialCell* s
          }
          else if (spatial_cell->get_timeclass_turn_v()) {
             // This cell has been natively propagated. We update the ghost population to the current state, and then acc by half the timeclass dt to sync with the finer timeclass leapfrog state.
-            outvec.push_back(AccelerationPayload(i, spatial_cell, dt/pow(2,tc_d)*1/2));
+            if(P::tc_propagate_mode_forward){
+               outvec.push_back(AccelerationPayload(i, spatial_cell, dt/pow(2,tc_d)*1/2));
+            }
+            else{
+               outvec.push_back(AccelerationPayload(i, spatial_cell, 3./2.*P::timeclassDt[i]));
+            }
          }
          else if (spatial_cell->get_timeclass_turn_v(i)) {
             // The finer timeclass is to be propagated, and we do not have a native state to update the VDF from. Just propagate.
@@ -1289,16 +1294,24 @@ void setAccelerationPayloads(vector<AccelerationPayload>& outvec, SpatialCell* s
          - o: ghost state
          */
          if (!P::tc_leapfrog_init){
+                           
             // if it is slower-tc's turn, we are synced at after-trans state
             // -> Copy state, but needs to acc by half-tc-0-dt ("always init")
+
             outvec.push_back(AccelerationPayload(i, spatial_cell,  dt/pow(2,tc_d)));
          }
-         else if (spatial_cell->get_timeclass_turn_v(i)) {
+         else if (spatial_cell->get_timeclass_turn_v(i) ) {
+            
             // if it is slower-tc's turn, we are synced at after-trans state
             // -> Copy state, but needs to acc by half-tc-0-dt ("always init")
-            outvec.push_back(AccelerationPayload(i, spatial_cell,  5./4.*dt/pow(2,tc_d)));
-         } else { 
-            //do nothing
+            if(P::tc_propagate_mode_forward){
+               outvec.push_back(AccelerationPayload(i, spatial_cell,  5./4.*dt/pow(2,tc_d)));
+            }
+            else{
+               outvec.push_back(AccelerationPayload(i, spatial_cell,  3./2.*P::timeclassDt[spatial_cell->get_tc()]));
+            }
+         }
+         else{ //do nothing
          }
       }
    } // for over ghost requests
